@@ -31,7 +31,15 @@ const nextConfig: NextConfig = {
   // Retired pages: Innovation Hub became Career Talks; Academy, Resources and Services were
   // removed from the site (page files kept so they can be restored later).
   async redirects() {
+    // One main address: www and the old vercel.app address forward to mindsnovahub.com.
+    const toMainDomain = ["www.mindsnovahub.com", "mindsnova-hub.vercel.app"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://mindsnovahub.com/:path*",
+      permanent: true,
+    }));
     return [
+      ...toMainDomain,
       { source: "/innovation", destination: "/career-talks", permanent: false },
       { source: "/academy", destination: "/programs", permanent: false },
       { source: "/services", destination: "/", permanent: false },
