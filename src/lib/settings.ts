@@ -62,7 +62,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
     address: "",
     officeHours: "",
   },
-  social: { linkedin: "https://www.linkedin.com/company/mindsnova-hub", instagram: "", x: "", facebook: "https://www.facebook.com/share/1FHZTYHxpi/", youtube: "", tiktok: "" },
+  social: { linkedin: "https://www.linkedin.com/company/mindsnova-hub", instagram: "", x: "", facebook: "https://www.facebook.com/Mindsnovahub", youtube: "", tiktok: "" },
   home: {
     heroImage: "",
     heroImageAlt: "",
