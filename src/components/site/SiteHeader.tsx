@@ -80,7 +80,7 @@ export function SiteHeader({ announcement, social }: { announcement?: string; so
             </nav>
 
             <div className="flex items-center gap-3">
-              <SocialLinks social={social} variant="plain" className="hidden 2xl:flex" />
+              <SocialLinks social={social} variant="plain" className="hidden sm:flex" />
               <Link href="/apply" className="btn-primary btn-sm hidden whitespace-nowrap sm:inline-flex">
                 Apply Now
               </Link>
