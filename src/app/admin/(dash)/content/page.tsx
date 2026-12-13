@@ -34,6 +34,7 @@ async function saveContent(fd: FormData) {
       facebook: url(s(fd, "facebook", 300)),
       youtube: url(s(fd, "youtube", 300)),
       tiktok: url(s(fd, "tiktok", 300)),
+      whatsapp: url(s(fd, "whatsapp", 300)),
     });
   } else if (section === "home") {
     await saveSetting("home", {
@@ -108,8 +109,8 @@ export default async function ContentAdmin({ searchParams }: { searchParams: Pro
 
         <Section id="social" title="Social media" description="Full links, for example https://www.linkedin.com/company/... Empty links are hidden.">
           <div className="grid gap-5 sm:grid-cols-2">
-            {(["linkedin", "instagram", "x", "facebook", "youtube", "tiktok"] as const).map((k) => (
-              <Input key={k} name={k} type="url" label={k === "x" ? "X (Twitter)" : k[0].toUpperCase() + k.slice(1)} defaultValue={social[k]} placeholder="https://" />
+            {(["linkedin", "instagram", "x", "facebook", "whatsapp", "youtube", "tiktok"] as const).map((k) => (
+              <Input key={k} name={k} type="url" label={k === "x" ? "X (Twitter)" : k === "whatsapp" ? "WhatsApp (community or channel link)" : k[0].toUpperCase() + k.slice(1)} defaultValue={social[k]} placeholder="https://" />
             ))}
           </div>
         </Section>

@@ -22,6 +22,7 @@ export type SocialSettings = {
   facebook: string;
   youtube: string;
   tiktok: string;
+  whatsapp: string;
 };
 
 export type HomeSettings = {
@@ -62,7 +63,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
     address: "",
     officeHours: "",
   },
-  social: { linkedin: "https://www.linkedin.com/company/mindsnova-hub", instagram: "", x: "", facebook: "https://www.facebook.com/Mindsnovahub", youtube: "", tiktok: "" },
+  social: { linkedin: "https://www.linkedin.com/company/mindsnova-hub", instagram: "", x: "", facebook: "https://www.facebook.com/Mindsnovahub", youtube: "", tiktok: "", whatsapp: "https://chat.whatsapp.com/JG6isqhKFHu1oRpNNgKDcE" },
   home: {
     heroImage: "",
     heroImageAlt: "",
