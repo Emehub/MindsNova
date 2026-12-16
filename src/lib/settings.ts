@@ -45,11 +45,30 @@ export type AboutSettings = {
   imageAlt: string;
 };
 
+export type TeamMember = {
+  name: string;
+  role: string;
+  /** Section heading on the Team page, e.g. "Leadership". */
+  group: string;
+  bio: string;
+  photo: string;
+  linkedin: string;
+};
+
+export type TeamSettings = {
+  intro: string;
+  members: TeamMember[];
+};
+
+/** Suggested Team page sections, shown in this order (any other group name follows them). */
+export const TEAM_GROUPS = ["Leadership", "Core team", "Mentors", "Volunteers"] as const;
+
 export type SettingsMap = {
   contact: ContactSettings;
   social: SocialSettings;
   home: HomeSettings;
   about: AboutSettings;
+  team: TeamSettings;
 };
 
 export const DEFAULT_SETTINGS: SettingsMap = {
@@ -102,6 +121,11 @@ export const DEFAULT_SETTINGS: SettingsMap = {
       "Minds stands for the people at the heart of our work: curious, capable young minds with ideas worth developing.\n\nNova is a star that suddenly shines far brighter than before. It represents the moment potential becomes visible, when a learner discovers what they can create.\n\nHub is the place where it all connects: learning, mentorship, innovation and community, in one ecosystem.",
     image: "",
     imageAlt: "",
+  },
+  team: {
+    intro: "The people giving their time, skills and experience to help young people grow in digital skills, AI and their careers.",
+    // Only list people who have agreed to appear on the website.
+    members: [{ name: "Emelia Awin", role: "Founder", group: "Leadership", bio: "", photo: "", linkedin: "" }],
   },
 };
 

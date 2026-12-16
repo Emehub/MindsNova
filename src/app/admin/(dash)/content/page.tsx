@@ -1,9 +1,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ImageField, SubmitButton } from "@/components/admin/client";
-import { Flash, Input, PageHeader, Panel, Textarea } from "@/components/admin/kit";
+import { Flash, Input, PageHeader, Panel, Select, Textarea } from "@/components/admin/kit";
 import { requireUser } from "@/lib/auth";
-import { DEFAULT_SETTINGS, getSetting, saveSetting } from "@/lib/settings";
+import { DEFAULT_SETTINGS, getSetting, saveSetting, TEAM_GROUPS, type TeamMember } from "@/lib/settings";
 import { lines } from "@/lib/utils";
 
 export const metadata = { title: "Site content" };
@@ -60,6 +60,27 @@ async function saveContent(fd: FormData) {
       image: url(s(fd, "image", 500)),
       imageAlt: s(fd, "imageAlt", 300),
     });
+  } else if (section === "team") {
+    const count = Math.min(Number(s(fd, "count", 4)) || 0, 60);
+    const rows: (TeamMember & { order: number })[] = [];
+    for (let i = 0; i < count; i++) {
+      const name = s(fd, `m${i}_name`, 100);
+      if (!name) continue; // an empty name removes the person
+      rows.push({
+        name,
+        role: s(fd, `m${i}_role`, 100),
+        group: s(fd, `m${i}_group`, 60) || "Core team",
+        bio: s(fd, `m${i}_bio`, 600),
+        photo: url(s(fd, `m${i}_photo`, 500)),
+        linkedin: url(s(fd, `m${i}_linkedin`, 300)),
+        order: Number(s(fd, `m${i}_order`, 4)) || i + 1,
+      });
+    }
+    rows.sort((a, b) => a.order - b.order);
+    await saveSetting("team", {
+      intro: s(fd, "intro", 400) || DEFAULT_SETTINGS.team.intro,
+      members: rows.map(({ order: _order, ...m }) => m),
+    });
   }
   revalidatePath("/", "layout");
   redirect(`/admin/content?ok=${section}#${section}`);
@@ -84,14 +105,15 @@ function Section({ id, title, description, children }: { id: string; title: stri
 export default async function ContentAdmin({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
   await requireUser("content");
   const { ok, error } = await searchParams;
-  const [contact, social, home, about] = await Promise.all([getSetting("contact"), getSetting("social"), getSetting("home"), getSetting("about")]);
+  const [contact, social, home, about, team] = await Promise.all([getSetting("contact"), getSetting("social"), getSetting("home"), getSetting("about"), getSetting("team")]);
+  const slots = [...team.members, ...Array.from({ length: 3 }, () => ({ name: "", role: "", group: "", bio: "", photo: "", linkedin: "" }))];
 
   return (
     <>
-      <PageHeader title="Site content" description="Edit contact details, social links, homepage images and the About Us page." />
+      <PageHeader title="Site content" description="Edit contact details, social links, homepage images, the About Us page and the team page." />
       <Flash ok={ok ? "Changes saved and live on the website." : undefined} error={error} />
       <nav aria-label="Sections" className="mb-6 flex flex-wrap gap-2 text-sm">
-        {[["contact", "Contact details"], ["social", "Social media"], ["home", "Homepage"], ["about", "About Us page"]].map(([id, l]) => (
+        {[["contact", "Contact details"], ["social", "Social media"], ["home", "Homepage"], ["about", "About Us page"], ["team", "Team page"]].map(([id, l]) => (
           <a key={id} href={`#${id}`} className="rounded-full border border-line bg-white px-3 py-1.5 font-semibold text-brand-900 hover:border-brand">{l}</a>
         ))}
       </nav>
@@ -133,6 +155,29 @@ export default async function ContentAdmin({ searchParams }: { searchParams: Pro
           <Textarea name="brandMeaning" label="Meaning behind the name" rows={6} defaultValue={about.brandMeaning} />
           <ImageField name="image" label="About page image" defaultValue={about.image} />
           <Input name="imageAlt" label="Image description (alt text)" defaultValue={about.imageAlt} />
+        </Section>
+
+        <Section id="team" title="Team page" description="Shown at /about/team, linked from the About Us page. Only add people who have agreed to appear on the website. To remove someone, clear their name and save.">
+          <Textarea name="intro" label="Introduction" rows={2} defaultValue={team.intro} />
+          <input type="hidden" name="count" value={slots.length} />
+          <div className="space-y-4">
+            {slots.map((m, i) => (
+              <fieldset key={i} className="rounded-2xl border border-line p-4 sm:p-5">
+                <legend className="px-2 text-sm font-bold text-brand-900">{m.name || (i < team.members.length ? `Person ${i + 1}` : "Add a person")}</legend>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Input name={`m${i}_name`} label="Full name" defaultValue={m.name} />
+                  <Input name={`m${i}_role`} label="Role or title" defaultValue={m.role} placeholder="e.g. Program Lead" />
+                  <Select name={`m${i}_group`} label="Section" defaultValue={m.group || "Core team"} options={[...TEAM_GROUPS, ...(m.group && !(TEAM_GROUPS as readonly string[]).includes(m.group) ? [m.group] : [])].map((g) => ({ value: g, label: g }))} required />
+                  <Input name={`m${i}_order`} type="number" label="Position on the page" defaultValue={i + 1} min={1} hint="Lower numbers show first." />
+                  <Input name={`m${i}_linkedin`} type="url" label="LinkedIn link (optional)" defaultValue={m.linkedin} placeholder="https://" className="sm:col-span-2" />
+                  <Textarea name={`m${i}_bio`} label="Short bio (optional)" rows={3} defaultValue={m.bio} className="sm:col-span-2" hint="One or two sentences." />
+                </div>
+                <div className="mt-4">
+                  <ImageField name={`m${i}_photo`} label="Photo (optional)" defaultValue={m.photo} hint="A clear, square head-and-shoulders photo works best. Without a photo, their initials are shown." />
+                </div>
+              </fieldset>
+            ))}
+          </div>
         </Section>
       </div>
     </>

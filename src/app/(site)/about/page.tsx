@@ -2,6 +2,7 @@ import { ArrowRight, Eye, Flag, Target } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LogoMark } from "@/components/Logo";
+import { AboutTabs } from "@/components/site/AboutTabs";
 import { CtaBand, PageHero, Paragraphs, SectionHeading, Visual } from "@/components/site/ui";
 import { SITE } from "@/lib/catalog";
 import { PHOTOS, PAGE_PHOTOS } from "@/lib/images";
@@ -23,6 +24,7 @@ export default async function AboutPage() {
         title="Building an ecosystem where young minds learn, create and lead."
         intro="Practical digital skills, mentorship and career guidance for young people in Ghana and beyond, led by people already in the field."
       />
+      <AboutTabs active="story" />
 
       {/* Who we are */}
       <section className="section">
@@ -111,6 +113,9 @@ export default async function AboutPage() {
       <CtaBand title="Be part of the story." text="Learn with us, mentor with us, volunteer or partner with us. There is a place for you at MindsNova Hub.">
         <Link href="/programs" className="btn-primary">Explore programs <ArrowRight className="size-4" aria-hidden="true" /></Link>
         <Link href="/get-involved" className="btn-outline">Get involved</Link>
+        <Link href="/about/team" className="mt-2 inline-flex basis-full items-center justify-center gap-2 font-semibold text-brand underline-offset-4 hover:text-accent hover:underline">
+          Meet the team behind this <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
       </CtaBand>
     </>
   );
