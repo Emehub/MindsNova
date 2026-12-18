@@ -48,7 +48,7 @@ export type AboutSettings = {
 export type TeamMember = {
   name: string;
   role: string;
-  /** Section heading on the Team page, e.g. "Leadership". */
+  /** Section heading on the Team page, e.g. "Team Members". */
   group: string;
   bio: string;
   photo: string;
@@ -61,7 +61,7 @@ export type TeamSettings = {
 };
 
 /** Suggested Team page sections, shown in this order (any other group name follows them). */
-export const TEAM_GROUPS = ["Leadership", "Core team", "Mentors", "Volunteers"] as const;
+export const TEAM_GROUPS = ["Team Lead", "Team Members", "Mentors", "Volunteers"] as const;
 
 export type SettingsMap = {
   contact: ContactSettings;
@@ -125,7 +125,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
   team: {
     intro: "The people giving their time, skills and experience to help young people grow in digital skills, AI and their careers.",
     // Only list people who have agreed to appear on the website.
-    members: [{ name: "Emelia Awin", role: "Founder", group: "Leadership", bio: "", photo: "", linkedin: "" }],
+    members: [{ name: "Emelia Awin", role: "Team Lead", group: "Team Lead", bio: "", photo: "", linkedin: "" }],
   },
 };
 

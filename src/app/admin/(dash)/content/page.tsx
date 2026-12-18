@@ -69,7 +69,7 @@ async function saveContent(fd: FormData) {
       rows.push({
         name,
         role: s(fd, `m${i}_role`, 100),
-        group: s(fd, `m${i}_group`, 60) || "Core team",
+        group: s(fd, `m${i}_group`, 60) || "Team Members",
         bio: s(fd, `m${i}_bio`, 600),
         photo: url(s(fd, `m${i}_photo`, 500)),
         linkedin: url(s(fd, `m${i}_linkedin`, 300)),
@@ -167,7 +167,7 @@ export default async function ContentAdmin({ searchParams }: { searchParams: Pro
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Input name={`m${i}_name`} label="Full name" defaultValue={m.name} />
                   <Input name={`m${i}_role`} label="Role or title" defaultValue={m.role} placeholder="e.g. Program Lead" />
-                  <Select name={`m${i}_group`} label="Section" defaultValue={m.group || "Core team"} options={[...TEAM_GROUPS, ...(m.group && !(TEAM_GROUPS as readonly string[]).includes(m.group) ? [m.group] : [])].map((g) => ({ value: g, label: g }))} required />
+                  <Select name={`m${i}_group`} label="Section" defaultValue={m.group || "Team Members"} options={[...TEAM_GROUPS, ...(m.group && !(TEAM_GROUPS as readonly string[]).includes(m.group) ? [m.group] : [])].map((g) => ({ value: g, label: g }))} required />
                   <Input name={`m${i}_order`} type="number" label="Position on the page" defaultValue={i + 1} min={1} hint="Lower numbers show first." />
                   <Input name={`m${i}_linkedin`} type="url" label="LinkedIn link (optional)" defaultValue={m.linkedin} placeholder="https://" className="sm:col-span-2" />
                   <Textarea name={`m${i}_bio`} label="Short bio (optional)" rows={3} defaultValue={m.bio} className="sm:col-span-2" hint="One or two sentences." />
