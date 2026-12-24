@@ -125,7 +125,10 @@ export const DEFAULT_SETTINGS: SettingsMap = {
   team: {
     intro: "The people giving their time, skills and experience to help young people grow in digital skills, AI and their careers.",
     // Only list people who have agreed to appear on the website.
-    members: [{ name: "Emelia Awin", role: "Team Lead", group: "Team Lead", bio: "", photo: "/team/emelia-awin.jpg", linkedin: "" }],
+    members: [
+      { name: "Emelia Awin", role: "Team Lead", group: "Team Lead", bio: "", photo: "/team/emelia-awin.jpg", linkedin: "" },
+      { name: "Joshua Amihere", role: "Programs Officer", group: "Team Members", bio: "", photo: "/team/joshua-amihere.jpg", linkedin: "" },
+    ],
   },
 };
 
