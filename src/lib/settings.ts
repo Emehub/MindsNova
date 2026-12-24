@@ -128,6 +128,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
     members: [
       { name: "Emelia Awin", role: "Team Lead", group: "Team Members", bio: "", photo: "/team/emelia-awin.jpg", linkedin: "" },
       { name: "Joshua Amehi", role: "Programs Officer", group: "Team Members", bio: "", photo: "/team/joshua-amehi.jpg", linkedin: "" },
+      { name: "Fatimah Adam", role: "Programs Support Officer", group: "Team Members", bio: "", photo: "/team/fatimah-adam.jpg", linkedin: "" },
     ],
   },
 };
