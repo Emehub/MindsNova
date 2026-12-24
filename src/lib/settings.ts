@@ -127,7 +127,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
     // Only list people who have agreed to appear on the website.
     members: [
       { name: "Emelia Awin", role: "Team Lead", group: "Team Members", bio: "", photo: "/team/emelia-awin.jpg", linkedin: "" },
-      { name: "Joshua Amihere", role: "Programs Officer", group: "Team Members", bio: "", photo: "/team/joshua-amihere.jpg", linkedin: "" },
+      { name: "Joshua Amehi", role: "Programs Officer", group: "Team Members", bio: "", photo: "/team/joshua-amehi.jpg", linkedin: "" },
     ],
   },
 };
