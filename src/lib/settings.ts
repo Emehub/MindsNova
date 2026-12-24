@@ -61,7 +61,7 @@ export type TeamSettings = {
 };
 
 /** Suggested Team page sections, shown in this order (any other group name follows them). */
-export const TEAM_GROUPS = ["Team Lead", "Team Members", "Mentors", "Volunteers"] as const;
+export const TEAM_GROUPS = ["Team Members", "Mentors", "Volunteers"] as const;
 
 export type SettingsMap = {
   contact: ContactSettings;
@@ -126,7 +126,7 @@ export const DEFAULT_SETTINGS: SettingsMap = {
     intro: "The people giving their time, skills and experience to help young people grow in digital skills, AI and their careers.",
     // Only list people who have agreed to appear on the website.
     members: [
-      { name: "Emelia Awin", role: "Team Lead", group: "Team Lead", bio: "", photo: "/team/emelia-awin.jpg", linkedin: "" },
+      { name: "Emelia Awin", role: "Team Lead", group: "Team Members", bio: "", photo: "/team/emelia-awin.jpg", linkedin: "" },
       { name: "Joshua Amihere", role: "Programs Officer", group: "Team Members", bio: "", photo: "/team/joshua-amihere.jpg", linkedin: "" },
     ],
   },
