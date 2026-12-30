@@ -24,7 +24,7 @@ export default async function AboutPage() {
         title="Building an ecosystem where young minds learn, create and lead."
         intro="Practical digital skills, mentorship and career guidance for young people in Ghana and beyond, led by people already in the field."
       />
-      <AboutTabs active="story" />
+      <AboutTabs active="/about" />
 
       {/* Who we are */}
       <section className="section">

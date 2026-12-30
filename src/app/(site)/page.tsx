@@ -163,9 +163,9 @@ export default async function HomePage() {
             title={<span id="programs-heading">Programs for every stage of your journey.</span>}
             action={<ArrowLink href="/programs">Explore all programs</ArrowLink>}
           />
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PROGRAM_CATEGORIES.map((c, i) => (
-              <li key={c.slug} className="reveal" style={{ transitionDelay: `${(i % 3) * 60}ms` }}>
+              <li key={c.slug} className="reveal" style={{ transitionDelay: `${(i % 4) * 60}ms` }}>
                 <article className="card-hover relative flex h-full flex-col overflow-hidden">
                   <Visual src={categoryPhoto(c.slug)?.src} alt={categoryPhoto(c.slug)?.alt} icon={c.icon} className="aspect-[16/10] w-full" label="" />
                   <div className="flex flex-1 flex-col p-6">

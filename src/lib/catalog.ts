@@ -28,7 +28,11 @@ export type IconName =
   | "Users"
   | "DoorOpen"
   | "Monitor"
-  | "Building2";
+  | "Building2"
+  | "Store"
+  | "HeartHandshake"
+  | "Leaf"
+  | "GraduationCap";
 
 export type ProgramCategory = {
   slug: string;
@@ -40,7 +44,7 @@ export type ProgramCategory = {
 };
 
 /**
- * The six program areas. They are deliberately broad and beginner-friendly:
+ * The program areas. They are deliberately broad and beginner-friendly:
  * each is a theme that sessions, talks and mentoring can be built around,
  * so any experienced professional can be invited to speak or teach.
  */
@@ -127,6 +131,90 @@ export const PROGRAM_CATEGORIES: ProgramCategory[] = [
       "Communication and teamwork",
       "Time management and responsibility",
       "Growing your career inside an organisation",
+    ],
+  },
+  {
+    slug: "enterprise-development",
+    title: "Entrepreneurship and Small Business",
+    short: "Turn ideas into ventures with business basics, digital tools and lessons from real entrepreneurs.",
+    description:
+      "Entrepreneurship and Small Business helps young people explore self-employment and enterprise. Entrepreneurs and business professionals share how they started, and sessions cover the basics of planning a venture and using digital tools to run and grow it.",
+    icon: "Store",
+    topics: [
+      "Turning an idea into a business",
+      "Business planning basics",
+      "Using digital tools to market and sell",
+      "Learning from young entrepreneurs",
+    ],
+  },
+  {
+    slug: "community-development",
+    title: "Community Impact",
+    short: "Lead change where you live through youth-led projects, volunteering and digital inclusion.",
+    description:
+      "Community Impact supports young people to use their skills for the good of their communities. Sessions explore leadership, volunteering and how digital skills can open doors for others, especially girls and women.",
+    icon: "HeartHandshake",
+    topics: [
+      "Youth leadership and service",
+      "Planning a community project",
+      "Digital inclusion for girls and women",
+      "Volunteering and giving back",
+    ],
+  },
+];
+
+export type ProgramGroup = {
+  slug: string;
+  title: string;
+  short: string;
+  icon: IconName;
+  /** Program areas (PROGRAM_CATEGORIES slugs) in this group. */
+  categories: string[];
+  /** Extra links shown in the menu, for initiatives with their own page. */
+  links?: { href: string; label: string }[];
+};
+
+/** How programs are grouped in the menu and on the Programs page, in display order. */
+export const PROGRAM_GROUPS: ProgramGroup[] = [
+  {
+    slug: "education-mentorship",
+    title: "Education and Mentorship",
+    short: "Mentoring, career guidance and the skills to step confidently into the world of work.",
+    icon: "GraduationCap",
+    categories: ["mentorship", "career-readiness", "entry-level-jobs", "workplace-skills"],
+  },
+  {
+    slug: "digital-literacy",
+    title: "Digital Literacy",
+    short: "Everyday digital confidence, from computer basics to using AI safely and well.",
+    icon: "Sparkles",
+    categories: ["ai-talks", "computer-literacy"],
+  },
+  {
+    slug: "enterprise-development",
+    title: "Enterprise Development",
+    short: "Helping young people turn ideas into ventures and create opportunities for themselves.",
+    icon: "Store",
+    categories: ["enterprise-development"],
+  },
+  {
+    slug: "community-development",
+    title: "Community Development",
+    short: "Young people using their skills to strengthen their communities.",
+    icon: "HeartHandshake",
+    categories: ["community-development"],
+  },
+  {
+    slug: "climate-action",
+    title: "Climate Action",
+    short: "Green Futures: preparing young people for the green economy (SDG 13).",
+    icon: "Leaf",
+    categories: [],
+    links: [
+      { href: "/green-futures", label: "Green Futures" },
+      { href: "/green-futures#green-careers-talks", label: "Green Careers Talks" },
+      { href: "/green-futures#women-in-climate-leadership", label: "Women in Climate Leadership" },
+      { href: "/green-futures#green-opportunities", label: "Green Opportunities" },
     ],
   },
 ];

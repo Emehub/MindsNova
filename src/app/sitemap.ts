@@ -9,7 +9,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     ["", 1],
     ["/about", 0.8],
+    ["/about/governance", 0.5],
     ["/about/team", 0.6],
+    ["/about/volunteers", 0.5],
     ["/programs", 0.9],
     ["/career-talks", 0.8],
     ["/green-futures", 0.8],

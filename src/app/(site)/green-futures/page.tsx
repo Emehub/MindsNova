@@ -145,7 +145,7 @@ export default function GreenFuturesPage() {
           <SectionHeading eyebrow="Our initiatives" title="How Green Futures works." intro="All Green Futures activities run online, so young people can join from anywhere." align="center" />
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {INITIATIVES.map(({ icon: Icon, title, text, status, sdgs }) => (
-              <li key={title} className="reveal card flex flex-col p-6 sm:p-7">
+              <li key={title} id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="reveal card flex scroll-mt-28 flex-col p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <span className="grid size-12 shrink-0 place-items-center rounded-2xl text-white" style={{ backgroundColor: status === "launching" ? SDG13 : "var(--color-brand)" }}>
                     <Icon className="size-6" aria-hidden="true" />
