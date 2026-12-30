@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Leaf } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryIcon } from "@/components/Icon";
@@ -77,6 +77,21 @@ export default async function ProgramsPage() {
           );
         })}
       </div>
+
+      {/* Green Futures: climate action initiative (SDG 13) */}
+      <section className="container-page pb-12 sm:pb-16">
+        <div className="reveal grid items-center gap-6 rounded-[2rem] p-8 text-white sm:p-10 md:grid-cols-[auto_1fr_auto] md:gap-8" style={{ backgroundColor: "#3F7E44" }}>
+          <span className="grid size-16 place-items-center rounded-2xl bg-white/15"><Leaf className="size-8" aria-hidden="true" /></span>
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-white/80">New · SDG 13 Climate Action</p>
+            <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Green Futures</h2>
+            <p className="mt-2 max-w-2xl text-white/85">Green career talks, women in climate leadership and climate opportunities, helping young people take part in the green economy.</p>
+          </div>
+          <Link href="/green-futures" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#2d5c31] transition hover:bg-white/90">
+            Explore Green Futures <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
       <CtaBand title="Not sure where to start?" text="Tell us about yourself and what you want to achieve. We will help you find the right program.">
         <Link href="/apply?program=undecided" className="btn-primary">Get advice <ArrowRight className="size-4" aria-hidden="true" /></Link>

@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/about/team", 0.6],
     ["/programs", 0.9],
     ["/career-talks", 0.8],
+    ["/green-futures", 0.8],
     ["/get-involved", 0.8],
     ["/events", 0.6],
     ["/contact", 0.6],

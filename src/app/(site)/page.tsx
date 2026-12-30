@@ -35,6 +35,13 @@ const SDGS = [
     color: "#A21942",
     points: ["Job-ready digital skills", "CV, interview and job search support", "Career talks with professionals", "Pathways into first jobs and internships"],
   },
+  {
+    goal: 13,
+    title: "Climate Action",
+    color: "#3F7E44",
+    points: ["Green career talks with climate professionals", "Women in climate leadership", "Climate scholarships and opportunities", "Preparing young people for the green economy"],
+    href: "/green-futures",
+  },
 ];
 
 const TALK_TOPICS = [
@@ -213,13 +220,13 @@ export default async function HomePage() {
             <p className="eyebrow">Our SDG commitment</p>
             <h2 className="mt-3 text-3xl font-semibold sm:text-[2.6rem] sm:leading-[1.12]">Building an inclusive digital future.</h2>
             <p className="mt-5 text-lg text-muted">
-              Our work contributes to the United Nations Sustainable Development Goals, with gender equality in technology at its heart.
+              Our work contributes to the United Nations Sustainable Development Goals, with gender equality in technology at its heart and a greener future in view.
             </p>
             <ArrowLink href="/about" className="mt-7">Learn more about us</ArrowLink>
           </div>
-          <ul className="grid gap-5 md:grid-cols-3">
+          <ul className="grid gap-5 md:grid-cols-2">
             {SDGS.map((g) => (
-              <li key={g.goal} className="reveal card p-6">
+              <li key={g.goal} className="reveal card flex flex-col p-6">
                 <span className="grid size-12 place-items-center rounded-xl text-lg font-bold text-white" style={{ backgroundColor: g.color }}>
                   {g.goal}
                 </span>
@@ -231,6 +238,9 @@ export default async function HomePage() {
                     <li key={p} className="flex gap-2"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />{p}</li>
                   ))}
                 </ul>
+                {"href" in g && g.href ? (
+                  <ArrowLink href={g.href} className="mt-5 text-sm">Explore Green Futures</ArrowLink>
+                ) : null}
               </li>
             ))}
           </ul>

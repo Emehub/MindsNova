@@ -68,6 +68,7 @@ export function SiteFooter({ contact, social }: { contact: ContactSettings; soci
                 {MAIN_NAV.map((l) => (
                   <li key={l.href}><Link href={l.href} className={linkCls}>{l.label}</Link></li>
                 ))}
+                <li><Link href="/green-futures" className={linkCls}>Green Futures</Link></li>
               </Column>
             </div>
             <div className="lg:col-span-2">
