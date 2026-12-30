@@ -167,7 +167,7 @@ export function SiteHeader({ announcement, social }: { announcement?: string; so
                               ))}
                             </ul>
                             <div className="mt-4 flex items-center justify-between rounded-2xl bg-accent-50 px-5 py-3">
-                              <p className="text-sm text-muted">Practical programs, all online, for young people ready to grow.</p>
+                              <p className="text-sm text-muted">Practical programs, in person and online, for young people ready to grow.</p>
                               <Link href={item.href} onClick={close} className="link-arrow text-sm">
                                 View all programs <ArrowRight className="size-4" aria-hidden="true" />
                               </Link>

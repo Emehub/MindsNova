@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const ROLES = [
-  { icon: CalendarDays, title: "Programs and sessions", text: "Help plan and host our online sessions, welcome participants and keep things running smoothly." },
+  { icon: CalendarDays, title: "Programs and sessions", text: "Help plan and host our sessions, in person and online, welcome participants and keep things running smoothly." },
   { icon: Camera, title: "Content and storytelling", text: "Design, write, film or edit content that shares our work and inspires young people." },
   { icon: Megaphone, title: "Outreach", text: "Spread the word in schools, universities and communities so more young people can join." },
   { icon: Mic, title: "Speaking and mentoring", text: "Share your career story, answer questions and guide young people as they grow." },
@@ -34,7 +34,7 @@ export default async function VolunteersPage() {
       <PageHero
         eyebrow="Our volunteers"
         title="The people who give their time to make it happen."
-        intro="Volunteers are at the heart of MindsNova Hub. They help us run sessions, reach more young people and tell our story, all online, from wherever they are."
+        intro="Volunteers are at the heart of MindsNova Hub. They help us run sessions, reach more young people and tell our story, both in person and online."
       >
         <Link href="/get-involved#volunteer" className="btn-primary">Become a volunteer <ArrowRight className="size-4" aria-hidden="true" /></Link>
       </PageHero>

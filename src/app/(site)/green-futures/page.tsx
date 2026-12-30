@@ -6,7 +6,7 @@ import { CtaBand, PageHero, SectionHeading } from "@/components/site/ui";
 export const metadata: Metadata = {
   title: "Green Futures: Climate Action",
   description:
-    "Green Futures is MindsNova Hub's climate action initiative, supporting UN Sustainable Development Goal 13. Green career talks, women in climate leadership, climate opportunities and more, all online.",
+    "Green Futures is MindsNova Hub's climate action initiative, supporting UN Sustainable Development Goal 13. Green career talks, women in climate leadership, climate opportunities and more, in person and online.",
   alternates: { canonical: "/green-futures" },
 };
 
@@ -37,7 +37,7 @@ const INITIATIVES: Initiative[] = [
   {
     icon: Mic,
     title: "Green Careers Talks",
-    text: "Online sessions with professionals working in renewable energy, sustainability, climate policy, environmental science and green technology, sharing how they got there and how young people can follow.",
+    text: "Sessions, in person and online, with professionals working in renewable energy, sustainability, climate policy, environmental science and green technology, sharing how they got there and how young people can follow.",
     status: "launching",
     sdgs: [13, 8, 4],
   },
@@ -65,7 +65,7 @@ const INITIATIVES: Initiative[] = [
   {
     icon: Lightbulb,
     title: "Youth Climate Innovation Challenge",
-    text: "Young people team up online, choose a climate problem in their community and pitch a digital solution to a panel of experts.",
+    text: "Young people team up, choose a climate problem in their community and pitch a digital solution to a panel of experts.",
     status: "soon",
     sdgs: [13, 4, 9],
   },
@@ -142,7 +142,7 @@ export default function GreenFuturesPage() {
       {/* Initiatives */}
       <section id="initiatives" className="section scroll-mt-28">
         <div className="container-page">
-          <SectionHeading eyebrow="Our initiatives" title="How Green Futures works." intro="All Green Futures activities run online, so young people can join from anywhere." align="center" />
+          <SectionHeading eyebrow="Our initiatives" title="How Green Futures works." intro="Green Futures runs in person and online, so more young people can take part wherever they are." align="center" />
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {INITIATIVES.map(({ icon: Icon, title, text, status, sdgs }) => (
               <li key={title} id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="reveal card flex scroll-mt-28 flex-col p-6 sm:p-7">
